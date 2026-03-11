@@ -1,0 +1,18 @@
+packages:
+  "recharts": "For admin dashboard charts"
+  "qrcode.react": "For payment QR code rendering"
+  "react-hook-form": "For robust form state management"
+  "@hookform/resolvers": "For zod validation integration"
+
+images:
+  - path: "artifacts/tcpl-store/public/images/hero-industrial.png"
+    description: "High quality industrial tools, wrenches, and gear in a professional clean workshop setting, dark red and grey tones, cinematic lighting, wide shot"
+    aspect_ratio: "16:9"
+  - path: "artifacts/tcpl-store/public/images/tools-banner.png"
+    description: "Abstract modern pattern with subtle industrial shapes, metallic textures, dark slate background with red accents"
+    aspect_ratio: "16:9"
+
+notes:
+  - Base path is import.meta.env.BASE_URL
+  - Using crypto.randomUUID() for cart session ID management
+  - Admin area assumes unrestricted access for this mockup as no auth endpoints were provided
