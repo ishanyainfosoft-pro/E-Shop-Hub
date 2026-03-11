@@ -3,7 +3,7 @@ import { StoreLayout } from "@/components/layout/store-layout";
 import { useGetCart, useUpdateCartItem, useRemoveCartItem } from "@workspace/api-client-react";
 import { getSessionId } from "@/lib/session";
 import { Button } from "@/components/ui/button";
-import { Minus, Plus, Trash2, ShoppingBag, ArrowRight } from "lucide-react";
+import { Minus, Plus, Trash2, ShoppingBag, ArrowRight, ShieldCheck } from "lucide-react";
 import { formatCurrency } from "@/lib/utils";
 import { useQueryClient } from "@tanstack/react-query";
 import { getGetCartQueryKey } from "@workspace/api-client-react";
