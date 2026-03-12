@@ -1,9 +1,16 @@
 import { Link } from "wouter";
-import { ArrowRight, ShieldCheck, Wrench, Zap } from "lucide-react";
+import { ArrowRight, ShieldCheck, Wrench, Zap, MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StoreLayout } from "@/components/layout/store-layout";
 import { ProductCard } from "@/components/product-card";
 import { useListProducts, useListCategories } from "@workspace/api-client-react";
+
+const PHONE_1 = "9022288628";
+const PHONE_2 = "9881087551";
+const EMAIL = "toolscounty@gmail.com";
+const ADDRESS = "Flat No 4, Susheela Apartment, Uttam Thorat Path, Prabhat Road, Lane No 14, Pune";
+const HOURS = "Mon – Sat: 9:00 AM to 6:00 PM";
+const WHATSAPP = `https://wa.me/91${PHONE_1}`;
 
 export default function Home() {
   const { data: productsData, isLoading: isLoadingProducts } = useListProducts({ limit: 8 });
@@ -148,9 +155,9 @@ export default function Home() {
       {/* CTA Banner */}
       <section className="relative py-20 overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img 
+          <img
             src={`${import.meta.env.BASE_URL}images/tools-banner.png`}
-            alt="Pattern" 
+            alt="Pattern"
             className="w-full h-full object-cover opacity-90"
           />
         </div>
@@ -160,9 +167,106 @@ export default function Home() {
             <p className="text-slate-300 text-lg mb-8">
               Need to outfit an entire workshop or factory? We offer special pricing and dedicated support for bulk orders and business accounts.
             </p>
-            <Button size="lg" className="h-12 px-8 text-base">
-              Contact Sales Team
-            </Button>
+            <div className="flex flex-wrap gap-3">
+              <a href={`tel:${PHONE_1}`}>
+                <Button size="lg" className="h-12 px-8 text-base">
+                  <Phone className="w-4 h-4 mr-2" /> Call: {PHONE_1}
+                </Button>
+              </a>
+              <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+                <Button size="lg" variant="outline" className="h-12 px-8 text-base border-green-400 text-green-300 hover:bg-green-500/20 hover:text-green-200 bg-transparent">
+                  <MessageCircle className="w-4 h-4 mr-2" /> WhatsApp
+                </Button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact & Location Section */}
+      <section className="py-16 md:py-24 bg-slate-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-display font-bold text-foreground mb-3">Find Us</h2>
+            <p className="text-muted-foreground text-lg max-w-xl mx-auto">
+              Visit our store or get in touch — we're always happy to help you find the right tool.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+            {/* Map */}
+            <div className="rounded-2xl overflow-hidden border border-border shadow-md h-72 lg:h-full min-h-[300px]">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d7538.036505205511!2d74.6932524!3d19.1506783!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bdcba2e9fd0fecb%3A0xc1631e97f80a8e73!2sTools%20County%20Pvt%20Ltd.!5e0!3m2!1sen!2sin!4v1671792657441!5m2!1sen!2sin"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Store Location"
+              />
+            </div>
+
+            {/* Contact info cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="bg-white rounded-xl p-6 border border-border shadow-sm flex items-start gap-4">
+                <div className="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                  <MapPin className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-foreground mb-1">Address</h4>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{ADDRESS}</p>
+                </div>
+              </div>
+
+              <div className="bg-white rounded-xl p-6 border border-border shadow-sm flex items-start gap-4">
+                <div className="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                  <Phone className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-foreground mb-1">Phone</h4>
+                  <a href={`tel:${PHONE_1}`} className="block text-sm text-muted-foreground hover:text-primary transition-colors">{PHONE_1}</a>
+                  <a href={`tel:${PHONE_2}`} className="block text-sm text-muted-foreground hover:text-primary transition-colors">{PHONE_2}</a>
+                </div>
+              </div>
+
+              <div className="bg-white rounded-xl p-6 border border-border shadow-sm flex items-start gap-4">
+                <div className="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                  <Mail className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-foreground mb-1">Email</h4>
+                  <a href={`mailto:${EMAIL}`} className="text-sm text-muted-foreground hover:text-primary transition-colors break-all">{EMAIL}</a>
+                </div>
+              </div>
+
+              <div className="bg-white rounded-xl p-6 border border-border shadow-sm flex items-start gap-4">
+                <div className="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                  <Clock className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-foreground mb-1">Business Hours</h4>
+                  <p className="text-sm text-muted-foreground">{HOURS}</p>
+                  <p className="text-xs text-muted-foreground/70 mt-0.5">Sunday: Closed</p>
+                </div>
+              </div>
+
+              <div className="sm:col-span-2 bg-green-50 rounded-xl p-6 border border-green-200 flex items-center justify-between gap-4">
+                <div>
+                  <h4 className="font-bold text-foreground mb-1">Quick Response on WhatsApp</h4>
+                  <p className="text-sm text-muted-foreground">Send us a message — typically reply within 1 hour.</p>
+                </div>
+                <a
+                  href={WHATSAPP}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="shrink-0 flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" /> Chat Now
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
