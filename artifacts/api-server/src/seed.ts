@@ -125,9 +125,9 @@ const products = [
   },
   {
     srNo: 14,
-    name: "Digimatic Micrometer 0-150mm Mitutoyo",
-    description: "Mitutoyo Digimatic Outside Micrometer Set, range 0-150mm with interchangeable anvils, 0.001mm resolution. Includes digital display and standard. Premium Japanese precision.",
-    price: "31995", mrp: "37754", sku: "MIT-SE-150", stock: 1,
+    name: "Digimatic Micrometer 0-150mm 0.01mm Mitutoyo",
+    description: "Mitutoyo Digimatic Outside Micrometer Set, range 0-150mm with interchangeable anvils, 0.01mm resolution. Includes digital display and standard. Premium Japanese precision.",
+    price: "31995", mrp: "36340", sku: "MIT-SE-150", stock: 1,
     imageUrl: "/images/products/product-14.webp",
     categorySlug: "measuring-tools", brandSlug: "mitutoyo"
   },
