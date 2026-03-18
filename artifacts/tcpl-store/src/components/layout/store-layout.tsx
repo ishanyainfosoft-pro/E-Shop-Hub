@@ -169,25 +169,6 @@ export function StoreLayout({ children }: { children: React.ReactNode }) {
           </div>
         </div>
 
-        {/* Category bar */}
-        <div className="hidden md:block border-t bg-slate-50">
-          <div className="container mx-auto px-4 flex items-center gap-1 py-1.5 overflow-x-auto scrollbar-hide">
-            {categories.map((cat) => (
-              <Link
-                key={cat.slug}
-                href={`/products?category=${cat.slug}`}
-                className={cn(
-                  "px-3 py-1 text-xs font-semibold rounded-full whitespace-nowrap transition-colors",
-                  location.includes(cat.slug)
-                    ? "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                )}
-              >
-                {cat.label}
-              </Link>
-            ))}
-          </div>
-        </div>
       </header>
 
       {/* Mobile Menu */}
