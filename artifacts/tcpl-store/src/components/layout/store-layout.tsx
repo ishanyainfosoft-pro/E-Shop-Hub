@@ -86,7 +86,7 @@ export function StoreLayout({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Main Navigation */}
-      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shadow-sm">
+      <header className="sticky top-0 z-50 w-full border-b shadow-md" style={{ background: "linear-gradient(180deg, #ffffff 0%, #f8faff 100%)" }}>
         <div className="container mx-auto px-4 h-16 flex items-center justify-between gap-4">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 hover:opacity-90 transition-opacity shrink-0">

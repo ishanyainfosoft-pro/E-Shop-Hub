@@ -70,7 +70,7 @@
   --elevate-2: rgba(0,0,0, .08);
 
   /* Clean Industrial Palette */
-  --background: 210 20% 98%;      /* Very light grey */
+  --background: 0 0% 100%;        /* Pure white */
   --foreground: 222 47% 11%;      /* Dark slate */
   
   --border: 214 32% 91%;          /* Light grey border */
