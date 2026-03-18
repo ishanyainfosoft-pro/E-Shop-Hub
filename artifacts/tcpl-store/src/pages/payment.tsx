@@ -4,9 +4,7 @@ import { StoreLayout } from "@/components/layout/store-layout";
 import { useGetOrder, useInitiatePayment, useVerifyPayment } from "@workspace/api-client-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent } from "@/components/ui/card";
 import { formatCurrency } from "@/lib/utils";
-import { QRCodeSVG } from "qrcode.react";
 import { CheckCircle2, Copy, Building2, QrCode, ArrowRight } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -18,37 +16,26 @@ export default function PaymentPage() {
   const [utrNumber, setUtrNumber] = useState("");
 
   const { data: order, isLoading: isOrderLoading } = useGetOrder(orderId);
-  
+
   const initiateMutation = useInitiatePayment();
   const verifyMutation = useVerifyPayment();
 
-  // Initiate payment when order is loaded and payment method needs it
   useEffect(() => {
     if (order && !initiateMutation.data && !initiateMutation.isPending && !initiateMutation.isSuccess) {
       if (order.paymentMethod === 'qr' || order.paymentMethod === 'bank_transfer') {
-        initiateMutation.mutate({
-          data: {
-            orderId,
-            paymentMethod: order.paymentMethod
-          }
-        });
+        initiateMutation.mutate({ data: { orderId, paymentMethod: order.paymentMethod } });
       }
     }
   }, [order, initiateMutation.data, initiateMutation.isPending, initiateMutation.isSuccess, orderId]);
 
   const handleVerify = () => {
     if (!initiateMutation.data?.transactionId) return;
-    
     if (order?.paymentMethod === 'bank_transfer' && !utrNumber.trim()) {
-      toast({ title: "UTR Number Required", description: "Please enter the UTR/Reference number to verify transfer.", variant: "destructive" });
+      toast({ title: "UTR Number Required", description: "Please enter the UTR/Reference number.", variant: "destructive" });
       return;
     }
-
     verifyMutation.mutate({
-      data: {
-        transactionId: initiateMutation.data.transactionId,
-        utrNumber: utrNumber || undefined
-      }
+      data: { transactionId: initiateMutation.data.transactionId, utrNumber: utrNumber || undefined }
     }, {
       onSuccess: (res) => {
         if (res.success) {
@@ -69,7 +56,6 @@ export default function PaymentPage() {
   if (isOrderLoading || initiateMutation.isPending) {
     return <StoreLayout><div className="p-20 text-center">Initializing secure payment...</div></StoreLayout>;
   }
-
   if (!order) return <StoreLayout><div className="p-20 text-center">Order not found</div></StoreLayout>;
 
   const paymentData = initiateMutation.data;
@@ -96,29 +82,35 @@ export default function PaymentPage() {
             </div>
 
             <div className="p-8">
-              {order.paymentMethod === 'qr' && paymentData?.qrCodeData && (
+              {order.paymentMethod === 'qr' && (
                 <div className="flex flex-col items-center max-w-md mx-auto text-center">
                   <div className="bg-primary/10 text-primary p-3 rounded-full mb-6">
                     <QrCode className="w-8 h-8" />
                   </div>
                   <h3 className="text-xl font-bold mb-2">Scan to Pay via UPI</h3>
-                  <p className="text-sm text-muted-foreground mb-8">Open any UPI app (GPay, PhonePe, Paytm) and scan the code below to complete your payment.</p>
-                  
-                  <div className="bg-white p-4 rounded-2xl border-2 border-slate-200 shadow-sm inline-block mb-8">
-                    <QRCodeSVG value={paymentData.qrCodeData} size={200} level="H" />
+                  <p className="text-sm text-muted-foreground mb-6">
+                    Open any UPI app (GPay, PhonePe, Paytm, iMobile) and scan the code below to pay <strong>{formatCurrency(order.total)}</strong>.
+                  </p>
+
+                  <div className="bg-white rounded-2xl border-2 border-slate-200 shadow-sm overflow-hidden mb-2 w-72">
+                    <img
+                      src="/images/qr-code.jpeg"
+                      alt="TCPL UPI QR Code - ICICI Bank"
+                      className="w-full h-auto"
+                    />
                   </div>
+                  <p className="text-xs text-muted-foreground mb-8">UPI ID: eazypay.M9OWS7PUTZI L0N7@icici</p>
 
                   <div className="w-full space-y-4">
-                    <Button 
-                      size="lg" 
-                      className="w-full h-14 text-lg font-bold" 
+                    <Button
+                      size="lg" className="w-full h-14 text-lg font-bold"
                       onClick={handleVerify}
                       disabled={verifyMutation.isPending}
                     >
                       {verifyMutation.isPending ? "Verifying..." : "I have completed the payment"}
                       {!verifyMutation.isPending && <CheckCircle2 className="ml-2 w-5 h-5" />}
                     </Button>
-                    <p className="text-xs text-muted-foreground">Click the button above after successful payment on your app.</p>
+                    <p className="text-xs text-muted-foreground">Click above after successful payment on your UPI app.</p>
                   </div>
                 </div>
               )}
@@ -166,19 +158,17 @@ export default function PaymentPage() {
 
                   <div className="space-y-4">
                     <div className="bg-blue-50 border border-blue-200 p-4 rounded-lg">
-                      <h4 className="font-bold text-blue-900 mb-2">Step 2: Provide Reference</h4>
-                      <p className="text-sm text-blue-800 mb-3">After making the transfer, please enter the UTR/Transaction Reference number below so we can verify it.</p>
-                      <Input 
-                        placeholder="Enter 12-digit UTR number" 
+                      <h4 className="font-bold text-blue-900 mb-2">Enter Reference Number</h4>
+                      <p className="text-sm text-blue-800 mb-3">After making the transfer, enter the UTR/Transaction Reference number below.</p>
+                      <Input
+                        placeholder="Enter 12-digit UTR number"
                         value={utrNumber}
                         onChange={(e) => setUtrNumber(e.target.value)}
                         className="bg-white h-12"
                       />
                     </div>
-                    
-                    <Button 
-                      size="lg" 
-                      className="w-full h-14 text-base font-bold" 
+                    <Button
+                      size="lg" className="w-full h-14 text-base font-bold"
                       onClick={handleVerify}
                       disabled={verifyMutation.isPending || !utrNumber.trim()}
                     >

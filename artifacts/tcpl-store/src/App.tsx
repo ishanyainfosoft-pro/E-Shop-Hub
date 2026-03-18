@@ -22,7 +22,8 @@ function Router() {
   return (
     <Switch>
       {/* Storefront Routes */}
-      <Route path="/" component={Home} />
+      <Route path="/" component={Products} />
+      <Route path="/home" component={Home} />
       <Route path="/products" component={Products} />
       <Route path="/products/:id" component={ProductDetail} />
       <Route path="/cart" component={CartPage} />

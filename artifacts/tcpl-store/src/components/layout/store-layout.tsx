@@ -32,8 +32,8 @@ export function StoreLayout({ children }: { children: React.ReactNode }) {
   const itemCount = cart?.itemCount || 0;
 
   const navLinks = [
-    { href: "/", label: "Home" },
     { href: "/products", label: "Products" },
+    { href: "/home", label: "About Us" },
     { href: "/track", label: "Track Order" },
   ];
 
